@@ -2,10 +2,13 @@
   <!-- Header with progress and logout -->
   <div class="row mt-3">
     <div class="col-12 d-flex justify-content-between align-items-center">
-      <div *ngIf="progress" class="progress-info">
-        <small class="text-muted">
-          Words seen: {{ progress.wordsSeen }} | Sessions: {{ progress.sessionCount }}
-        </small>
+      <div>
+        <h5 class="mb-1">Welcome, {{ userName }}!</h5>
+        <div *ngIf="progress" class="progress-info">
+          <small class="text-muted">
+            Words seen: {{ progress.wordsSeen }} | Sessions: {{ progress.sessionCount }}
+          </small>
+        </div>
       </div>
       <button class="btn btn-outline-secondary btn-sm" (click)="logout()">Logout</button>
     </div>

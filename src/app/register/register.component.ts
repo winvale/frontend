@@ -52,7 +52,11 @@ export class RegisterComponent implements OnInit {
           this.loading = false;
         },
         error: (err) => {
-          this.error = 'Registration failed. Please try again.';
+          if (err.status === 409) {
+            this.error = err.error?.message || 'This email is already registered. Please use a different email or try logging in.';
+          } else {
+            this.error = 'Registration failed. Please try again.';
+          }
           this.loading = false;
         }
       });

@@ -15,6 +15,7 @@ export class FlashcardsComponent implements OnInit {
   progress: ProgressDto | null = null;
   loading = false;
   error = '';
+  userName = '';
 
   private touchStartX = 0;
   private touchEndX = 0;
@@ -26,6 +27,8 @@ export class FlashcardsComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    const user = this.authService.getCurrentUser();
+    this.userName = user ? user.nombre : 'User';
     this.loadNextCard();
   }
 

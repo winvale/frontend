@@ -35,7 +35,13 @@ export class LoginComponent {
           this.router.navigate(['/flashcards']);
         },
         error: (err) => {
-          this.error = 'Login failed. Please check your credentials.';
+          if (err.status === 401) {
+            this.error = 'Invalid email or password. Please try again.';
+          } else if (err.status === 500) {
+            this.error = 'Server error. Please try again later.';
+          } else {
+            this.error = 'Login failed. Please check your credentials.';
+          }
           this.loading = false;
         }
       });

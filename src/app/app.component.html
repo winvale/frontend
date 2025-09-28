@@ -1,1 +1,23 @@
-<router-outlet></router-outlet>
+<div class="app-container">
+  <header class="app-header">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="col-auto">
+          <img src="logo.svg" alt="FlashTouch Logo" class="app-logo">
+        </div>
+        <div class="col">
+          <h1 class="app-title">FlashTouch</h1>
+        </div>
+        <div class="col-auto">
+          <button class="btn btn-outline-secondary" (click)="toggleDarkMode()">
+            <i class="bi" [class]="isDarkMode ? 'bi-sun' : 'bi-moon'"></i>
+            {{ isDarkMode ? 'Light' : 'Dark' }} Mode
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>
